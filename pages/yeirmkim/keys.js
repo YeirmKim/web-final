@@ -1,4 +1,3 @@
-// keys.js : 이 플러스원 페이지가 쓰는 키(무료 교육용 키만)
 const KEYS = {
-  DATA_GO_KR_KEY: "",
+  DATA_GO_KR_KEY: "68412ce9ecb442177163d6d568fdb2df84a1a7a49858ee38cd8c243fbb929550",
 };
