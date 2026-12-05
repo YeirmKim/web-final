@@ -21,6 +21,17 @@
          #3의 보기 라디오(전체, 내 영화, 박스오피스)는 TMDB 영화가 모두 같은 종류라 빼도 됩니다(빼면 getView의 보기 줄도 지움) -->
 
     <!-- 상태 문구(로딩, 빈 결과, 오류)는 setState가 보드 바로 위에 만들어 넣습니다 -->
+     <div class="toolbar" style="display: flex;flex-wrap: wrap; gap: 8px; align-items: center;">
+      <input type="search" id="search" placeholder="영화 검색 후 Enter" style="padding: 6px 10px; flex: 1; min-width: 160px;">
+      <select id="sort" style="padding: 6px 10px;">
+        <option value="default">기본순</option>
+        <option value="rating">평점 높은순</option>
+        <option value="year">최신 개봉순</option>
+        <option value="title">제목순</option>
+      </select>
+      <span>찜 <strong id="liked-count">0</strong>개</span>
+      <button type="button" id="clear-liked" style="padding: 6px 10px; cursor: pointer;">찜 모두 지우기</button>
+    </div>
     <section id="board" class="board"></section>
   </main>
 
