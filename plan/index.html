@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기획서 - 영화 플러스원</title>
+  <link rel="stylesheet" href="../common.css">
+  <style>
+    .plan-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .plan-box h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>프로젝트 기획서: 영화 플러스원</h1>
+
+    <section class="plan-box">
+      <h2>1. 서비스 개요</h2>
+      <p><strong>서비스명:</strong> 영화 플러스원</p>
+      <p><strong>목적:</strong> 최신 상영작과 일별 박스오피스 순위를 확인하고, 영화와 연계해 대전 및 국내 관광지 정보를 함께 탐색할 수 있는 웹 서비스</p>
+    </section>
+
+    <section class="plan-box">
+      <h2>2. 주요 기능 및 페이지 구성</h2>
+      <ul>
+        <li><strong>보드 (index.html):</strong> TMDB API 실시간 상영 중 영화 목록, 영화 검색(Enter), 정렬(기본순/평점순/개봉연도순/제목순), 찜하기(localStorage) 및 찜 모두 지우기</li>
+        <li><strong>상세 (detail.html):</strong> 영화 포스터, 태그라인, 장르, 상영시간, 개봉일, 평점, 줄거리 상세 보기</li>
+        <li><strong>박스오피스 (boxoffice.html):</strong> KOBIS API 어제 일별 박스오피스 순위, 누적/일일 관객수, 순위 변동 및 TMDB 포스터 자동 매칭</li>
+        <li><strong>내 플러스원 (pages/yeirmkim/):</strong> 한국관광공사 TourAPI를 활용한 대전·국내 관광지 목록 조회 및 키워드 검색</li>
+        <li><strong>고지 (about.html):</strong> 사용 API 출처 및 라이선스, API 키 관리 방법, 입력값 및 저장값 처리 안내</li>
+      </ul>
+    </section>
+
+    <section class="plan-box">
+      <h2>3. 사용 API</h2>
+      <ul>
+        <li><strong>TMDB API:</strong> 현재 상영작 목록, 영화 검색, 상세 정보 및 포스터 이미지</li>
+        <li><strong>KOBIS API:</strong> 일별 박스오피스 순위 데이터</li>
+        <li><strong>한국관광공사 TourAPI:</strong> 국문 관광정보(지역 기반 조회 및 키워드 검색)</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
