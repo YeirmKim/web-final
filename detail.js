@@ -35,7 +35,7 @@ async function loadDetail() {
         ${tagline}
         <p><strong>장르:</strong> ${escapeHTML(genres)}</p>
         <p><strong>상영시간:</strong> ${escapeHTML(runtime)}</p>
-        <p><strong>개봉일:</strong> ${escapeHTML(movie.release ||"정보없음")} . <strong>평점:</strong> * ${escapeHTML(movie.rating ?? "_")}</p>
+        <p><strong>개봉일:</strong> ${escapeHTML(movie.date ||"정보없음")} . <strong>평점:</strong> * ${escapeHTML(String(movie.rating ?? "_"))}</p>
         <p><strong>줄거리:</strong> ${overview}</p>
       </div>`;
     // TODO 필수 4: 목록에 없던 정보 2개 이상을 여기에(장르, 상영시간 등). 응답 data의 genres, runtime, tagline 등을 씁니다
