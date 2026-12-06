@@ -18,14 +18,25 @@ async function loadDetail() {
     const movie = toMovie(data);   // #3 영화 객체 모양(title, poster, rating, overview 등)
     document.title = movie.title;  // 브라우저 탭 제목
     // 포스터가 없으면 대체 표지(제목 첫 글자)
+    const genres = (data.genres && data.genres.length > 0) ? data.genres.map(g => g.name).join(", ") : "정보 없음";
+    const runtime = data.runtime ? data.runtime + "분" : "정보 없음";
+    const tagline = data.tagline ?`<p class="tagline">"${escapeHTML(data.tagline)}"</p>` : "";
+    const overview = movie.overview ? escapeHTML(movie.overview) : "줄거리 정보가 없습니다.";
+
     let poster = `<div class="poster-fallback">${escapeHTML(movie.title[0])}</div>`;
     if (movie.poster !== null) {
       poster = `<img class="poster" src="${posterUrl(movie.poster, "w342")}" alt="${escapeHTML(movie.title)} 포스터">`;
     }
+
     detail.innerHTML = `
       ${poster}
       <div class="info">
         <h1>${escapeHTML(movie.title)}</h1>
+        ${tagline}
+        <p><strong>장르:</strong> ${escapeHTML(genres)}</p>
+        <p><strong>상영시간:</strong> ${escapeHTML(runtime)}</p>
+        <p><strong>개봉일:</strong> ${escapeHTML(movie.release ||"정보없음")} . <strong>평점:</strong> * ${escapeHTML(movie.rating ?? "_")}</p>
+        <p><strong>줄거리:</strong> ${overview}</p>
       </div>`;
     // TODO 필수 4: 목록에 없던 정보 2개 이상을 여기에(장르, 상영시간 등). 응답 data의 genres, runtime, tagline 등을 씁니다
   } catch (err) {
