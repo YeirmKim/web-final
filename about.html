@@ -16,6 +16,11 @@
 
     <section>
       <h2>출처와 라이선스</h2>
+      <ul>
+        <li><strong>TMDB</strong>: This product uses the TMDB API but is not endorsed or certified by TMDB. (<a href="https://www.themoviedb.org" target="_blank" rel="noopener">https://www.themoviedb.org</a>) — 영화 목록, 상세 정보 및 포스터 이미지는 TMDB API와 TMDB 이미지 서버에서 불러옵니다.</li>
+        <li><strong>KOBIS</strong>: 영화진흥위원회 영화관입장권 통합전산망 (<a href="https://www.kobis.or.kr" target="_blank" rel="noopener">https://www.kobis.or.kr</a>) — 일별 박스오피스 순위 데이터를 제공합니다.</li>
+        <li><strong>플러스원 (대전·국내 관광지)</strong>: 한국관광공사 국문 관광정보 서비스 (공공데이터포털, 이용허락범위 제한 없음) — 관광지 정보 및 사진은 한국관광공사 TourAPI에서 제공하는 이미지 주소를 사용합니다.</li>
+      </ul>
       <!-- 쓸 것: TMDB 고지 문구(#1 푸터의 문구)와 TMDB 주소(https://www.themoviedb.org),
            KOBIS(영화진흥위원회 영화관입장권 통합전산망)의 이름과 주소,
            내 플러스원 API와 PR로 받은 동료 페이지 API의 이름, 제공기관, 이용 조건(라이선스),
@@ -24,6 +29,11 @@
 
     <section>
       <h2>키 관리 방법</h2>
+      <ul>
+        <li>API 키는 <code>keys.js</code>에 적어 저장소에 함께 올립니다(공개). 브라우저가 직접 호출하는 키는 배포 사이트에서 보이기 때문이며, 플러스원 페이지의 키는 해당 폴더(<code>pages/yeirmkim/keys.js</code>)에 있습니다.</li>
+        <li>따라서 결제 정보가 연결된 키, 비밀번호, 토큰은 넣지 않고 무료 교육용 키만 사용합니다(학기 종료 후 재발급 권장).</li>
+        <li>실제 서비스라면 키를 브라우저에 노출하지 않고 백엔드 서버나 서버리스 함수가 보관하며 대신 호출합니다.</li>
+      </ul>
       <!-- 쓸 것(세 가지):
            1. 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도
               배포 사이트에서 보이기 때문입니다. 플러스원 페이지의 키는 그 폴더의 keys.js에 있습니다.
@@ -33,6 +43,11 @@
 
     <section>
       <h2>입력값의 행방</h2>
+      <ul>
+        <li><strong>영화 검색</strong>: 사용자가 입력한 검색어는 TMDB API 요청 주소에 담겨 TMDB로 전송되며, 이 사이트 서버에는 저장되지 않습니다.</li>
+        <li><strong>박스오피스</strong>: 조회 기준일(어제 날짜) 정보만 KOBIS API로 전송합니다.</li>
+        <li><strong>플러스원 (대전·국내 관광지)</strong>: 검색창에 입력한 관광지 키워드는 한국관광공사 TourAPI 요청 주소에 담겨 전송되며 별도로 저장되지 않습니다.</li>
+      </ul>
       <!-- 쓸 것: 사용자가 입력한 값이 어디로 가는지. 문장 예: 검색어는 TMDB 요청 주소에 담겨 TMDB로 가고 이 사이트에는 저장되지 않음.
            박스오피스는 어제 날짜만 KOBIS로 보냄. 플러스원과 동료 페이지에 입력하는 값(예: 지역, 음식 이름)이 어느 API로 가는지도 적습니다 -->
     </section>
@@ -41,6 +56,10 @@
       <h2>저장값 지우는 법</h2>
       <!-- 쓸 것: 이 사이트가 브라우저에 저장하는 값과 지우는 법. 문장 예: 찜은 이 브라우저의 localStorage(final-liked)에만 있고 찜 모두 지우기로 지움.
            동료 페이지가 저장하는 값이 있으면 그 페이지의 README를 보고 함께 적습니다 -->
+      <ul>
+        <li>찜한 영화 목록은 이 브라우저의 <code>localStorage</code>(<code>final-liked</code>)에만 저장됩니다.</li>
+        <li>저장된 찜 목록을 지우려면 보드 페이지의 <strong>찜 모두 지우기</strong> 버튼을 누르거나 브라우저 사이트 데이터를 삭제하면 됩니다.</li>
+      </ul>
     </section>
   </main>
 
